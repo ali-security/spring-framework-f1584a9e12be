@@ -59,13 +59,8 @@ public abstract class PatternMatchUtils {
 				return simpleMatch(pattern.substring(nextIndex), str);
 			}
 			int partIndex = str.indexOf(part);
-			while (partIndex != -1) {
-				if (simpleMatch(pattern.substring(nextIndex), str.substring(partIndex + part.length()))) {
-					return true;
-				}
-				partIndex = str.indexOf(part, partIndex + 1);
-			}
-			return false;
+			return (partIndex != -1 &&
+					simpleMatch(pattern.substring(nextIndex), str.substring(partIndex + part.length())));
 		}
 
 		return (str.length() >= firstIndex &&
